@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "WebRTC & 防指纹隐私保护",
+  "version": "2.0.0",
+  "description": "内核级禁用 WebRTC 泄露及全局 Canvas/硬件指纹伪装",
+  "permissions": [
+    "privacy"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_icon": "icon128.png",
+    "default_title": "WebRTC & 防指纹隐私保护（运行中）"
+  },
+  "icons": {
+    "128": "icon128.png"
+  }
+}
