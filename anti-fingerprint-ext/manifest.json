@@ -1,10 +1,14 @@
 {
   "manifest_version": 3,
   "name": "WebRTC & 防指纹隐私保护",
-  "version": "2.0.0",
-  "description": "内核级禁用 WebRTC 泄露及全局 Canvas/硬件指纹伪装",
+  "version": "2.1.0",
+  "description": "内核级禁用 WebRTC 泄露及 Canvas/硬件/语言/时区/字体等全局指纹伪装",
   "permissions": [
-    "privacy"
+    "privacy",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
   ],
   "background": {
     "service_worker": "background.js"
